@@ -38,21 +38,8 @@ The project combines robotics, embedded systems, computer vision, autonomous nav
 
 # System Architecture
 
-```
-                    Raspberry Pi
-                         │
-                  ROS2 (Jazzy)
-                         │
-                  UART Communication
-                         │
-                  Arduino Mega 2560
-                         │
-        ┌──────────┬──────────┬──────────┐
-        │          │          │
-     Motors     Servos    Limit Switches
-        │
-      Robot Motion
-```
+<img width="240" height="138" alt="1781826003299" src="https://github.com/user-attachments/assets/5a997b61-f0a7-449b-b03b-07e8a642a046" />
+
 
 ---
 
