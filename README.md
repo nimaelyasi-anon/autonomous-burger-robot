@@ -38,7 +38,7 @@ The project combines robotics, embedded systems, computer vision, autonomous nav
 
 # System Architecture
 
-<img width="240" height="138" alt="1781826003299" src="https://github.com/user-attachments/assets/5a997b61-f0a7-449b-b03b-07e8a642a046" />
+<img width="480" height="275" alt="image" src="https://github.com/user-attachments/assets/dd354ce8-8a3c-4884-9f6e-c246a4022113" />
 
 
 ---
