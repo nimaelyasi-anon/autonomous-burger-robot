@@ -35,9 +35,6 @@ The project combines robotics, embedded systems, computer vision, autonomous nav
 - Fully integrated hardware and software architecture
 
 
-<img width="575" height="291" alt="Screenshot 2026-07-06 at 11 18 15 PM" src="https://github.com/user-attachments/assets/deb12f85-3a72-4eb8-a537-ee2433ca2d15" />
-<img width="560" height="232" alt="Screenshot 2026-07-06 at 11 18 00 PM" src="https://github.com/user-attachments/assets/36bf699d-3724-476c-b63a-82ccf307fc94" />
-
 
 ---
 
@@ -135,15 +132,11 @@ This role required coordinating multiple hardware and software subsystems into o
 
 # Results
 
-✅ Successfully navigated autonomously
-
-✅ Identified customer
-
-✅ Assembled burger
-
-✅ Delivered completed order
+✅ Successfully navigated autonomously, achieving 2nd place in speed around the obstacle course
 
 ✅ Demonstrated complete autonomous workflow during final competition
+
+✅ Repeated autonomous navigation after a 12-inch drop test onto foam floor tiles
 
 ---
 
@@ -165,6 +158,10 @@ This role required coordinating multiple hardware and software subsystems into o
 
 *(Insert competition photos)*
 
+
+<img width="575" height="291" alt="Screenshot 2026-07-06 at 11 18 15 PM" src="https://github.com/user-attachments/assets/deb12f85-3a72-4eb8-a537-ee2433ca2d15" />
+<img width="560" height="232" alt="Screenshot 2026-07-06 at 11 18 00 PM" src="https://github.com/user-attachments/assets/36bf699d-3724-476c-b63a-82ccf307fc94" />
+
 ---
 
 # Documentation
@@ -179,28 +176,26 @@ This role required coordinating multiple hardware and software subsystems into o
 
 # Team
 
-*(List all team members and roles.)*
+Nima Elyasi - Hardware Systems Validation Engineer
+Jacob Chun - Software Engineer
+Aren Adamian - Mechanical Design Engineer
+Alex Kano - Mechanical Design Engineer
+Inderpreet Singh - Mechanical Design & Software Integration 
+Devin VonTickner - Mechanical Design Engineer
 
 ---
 
 # Lessons Learned
 
-This project provided experience in:
+This project provided experience in robotics system integration, co-design in hardware and software, YOLO-based computer vision, and real-world engineering debugging. This was also a very hands on, mechanical enginering first aprpoach to incorporating embeded systems and version control with git.
 
-- Robotics systems integration
-- Embedded systems
-- Hardware/software co-design
-- Autonomous navigation
-- Computer vision
-- Mechanical design
-- Team collaboration
-- Version control with Git
 - Real-world engineering debugging
 
 ---
 
 ## Acknowledgements
 
-Developed as the final project for **UCLA MAE 162A – Mechatronics**.
+Developed as the final project for **UCLA MAE 162A – Mechatronics Capstone**.
 
 Special thanks to Professor Toby and the course staff for their guidance and support throughout the project.
+Course Gallery: https://pochihh.github.io/ucla-162-gallery/#/project/Yen-group9-example-capstone-portfolio
