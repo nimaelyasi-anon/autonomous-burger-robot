@@ -177,10 +177,15 @@ This role required coordinating multiple hardware and software subsystems into o
 # Team
 
 Nima Elyasi - Hardware Systems Validation Engineer
+
 Jacob Chun - Software Engineer
+
 Aren Adamian - Mechanical Design Engineer
+
 Alex Kano - Mechanical Design Engineer
+
 Inderpreet Singh - Mechanical Design & Software Integration 
+
 Devin VonTickner - Mechanical Design Engineer
 
 ---
