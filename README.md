@@ -34,11 +34,17 @@ The project combines robotics, embedded systems, computer vision, autonomous nav
 - Web dashboard for monitoring
 - Fully integrated hardware and software architecture
 
+
+<img width="575" height="291" alt="Screenshot 2026-07-06 at 11 18 15 PM" src="https://github.com/user-attachments/assets/deb12f85-3a72-4eb8-a537-ee2433ca2d15" />
+<img width="560" height="232" alt="Screenshot 2026-07-06 at 11 18 00 PM" src="https://github.com/user-attachments/assets/36bf699d-3724-476c-b63a-82ccf307fc94" />
+
+
 ---
 
 # System Architecture
 
-<img width="480" height="275" alt="image" src="https://github.com/user-attachments/assets/dd354ce8-8a3c-4884-9f6e-c246a4022113" />
+<img width="945" height="458" alt="Screenshot 2026-07-06 at 11 16 23 PM" src="https://github.com/user-attachments/assets/490fe4e6-cc05-4fba-b56c-c3fb26483567" />
+
 
 
 ---
