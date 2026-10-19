@@ -9,7 +9,9 @@
 
 This project was developed as the final capstone for UCLA MAE 162A Mechatronics.
 
-Our team designed and built a fully autonomous restaurant robot capable of navigating a restaurant environment, identifying customers, assembling a burger, and delivering the completed order without human intervention.
+This mechatronics project was developed as the UCLA B.S. Mechanical Engineering senior capstone in 2022. It was a two quarter consecutive class.
+
+Our team designed and built a fully autonomous restaurant robot capable of navigating obstructed environments, identifying customers, assembling a burger, and delivering the completed order without human intervention.
 
 The project combines robotics, embedded systems, computer vision, autonomous navigation, and mechanical design into a complete end-to-end autonomous system.
 
