@@ -1,99 +1,116 @@
 # Project NUEVO — Autonomous Manipulation Robot
 
-UCLA MAE 162E Mechatronics Capstone | Winter–Spring 2026  
-**Nima Elyasi — Hardware Systems Integration & Validation**
+UCLA MAE 162E · Mechatronics Capstone · Winter–Spring 2026
 
-![Robot during the course](assets/project-overview.jpg)
+Our six-person team built an autonomous mobile robot to collect and stack burger ingredients, navigate an obstacle course, and identify the customer for delivery.
 
-[Demo video](assets/robot-demo.mp4) · [Final presentation (PDF)](presentation/MAE-162E-Final-Presentation.pdf) · [PowerPoint](presentation/MAE-162E-Final-Presentation.pptx) · [CAD files](cad/) · [Wiring](hardware/) · [Team code](https://github.com/jkep-chun/Project-NUEVO)
+**My role:** Motor tuning, electromechanical integration and embedded software — Nima Elyasi
 
-Our team of six built an autonomous robot to respond to traffic signals, collect and stack mock burger ingredients, navigate an obstacle course, and deliver the stack to a designated customer.
+[**Watch the robot in action**](assets/robot-demo.mp4) · [Final presentation](presentation/MAE-162E-Final-Presentation.pdf) · [CAD files](cad/) · [Source code](https://github.com/jkep-chun/Project-NUEVO)
 
-## My work
+| Built robot | SolidWorks assembly |
+| :---: | :---: |
+| <img src="assets/engineering/robot-prototype.jpg" alt="Our assembled robot with gripper, lead screw, electronics and chassis" width="400"> | <img src="assets/engineering/robot-cad-assembly.png" alt="SolidWorks assembly of Project NUEVO" width="400"> |
 
-My main responsibility was motor integration and tuning. I also worked on the electrical and software interfaces that connected our individual subsystems.
+## My contribution
 
-- Integrated and tuned the stepper motor for the lead-screw lift and the servo for the gripper. Worked on drivetrain motor tuning and testing.
-- Integrated limit switches for homing and contact feedback.
-- Wrote software for communication between the Raspberry Pi and Arduino over UART.
-- Contributed to the LiDAR and YOLO perception software.
-- Wired hardware, debugged the robot and tested subsystems before full system integration.
+My main responsibility was motor integration and tuning. I worked across the mechanical, electrical and software subsystems:
 
-| SolidWorks model | Built robot |
+- Integrated and tuned the stepper-driven lift and servo-driven gripper; worked on drivetrain motor tuning.
+- Integrated limit switches for homing, docking and grasp feedback.
+- Wrote software for serial communication between the Raspberry Pi and Arduino.
+- Developed and tested parts of the LiDAR and YOLO perception software.
+- Wired and debugged hardware, performed subsystem testing and helped bring the robot together.
+
+The mechanical design, autonomy stack and final robot were collaborative team efforts.
+
+## Motor control and testing
+
+One of the challenges with the drivetrain was that a low PWM command would not move the robot. During testing, the team found that it needed approximately 100/255 PWM to start moving and 90/255 to keep moving. We compensated for the deadband in firmware and retuned the PI controller.
+
+| Parameter | Initial | Retuned |
+|---|---:|---:|
+| Proportional gain (Kp) | 0.38 | 0.15 |
+| Integral gain (Ki) | 0.86 | 0.06 |
+
+The approximate gains are from our final report. The plot below is a separate open-loop bench test, not a before/after controller comparison.
+
+![Recorded response of two drive motors to a PWM step of 150](validation/open-loop-motor-test/velocity-response.png)
+
+Across 790 recorded samples, the median velocity from 2–9 seconds was 1,143 for motor 1 and 1,270 for motor 2 at the same PWM command of 150. The velocity units were not recorded. The original measurements are included in the repository.
+
+[Raw motor data](validation/open-loop-motor-test/) · [Validation notes](docs/validation.md)
+
+## Manipulator and limit switches
+
+| Built gripper | Gripper assembly |
+| :---: | :---: |
+| <img src="assets/engineering/compliant-gripper-prototype.jpg" alt="Physical gripper prototype during testing" width="280"> | <img src="assets/engineering/end-effector-cad.png" alt="Gear-linked compliant gripper SolidWorks model" width="400"> |
+
+The NEMA 17 stepper drives a lead screw for vertical motion, and a single MG996R servo actuates two gear-linked claws to hold the stack. Three important sources of physical feedback were the front contact switch for the station reference, lift switch for homing, and claw switch for contact during grasping. Without that feedback, small positioning errors from navigation would affect pickup.
+
+We initially designed a rotating spatula, but it was sensitive to height and alignment and could not reliably confirm pickup. We moved to the compliant gripper and modular printed components for faster iteration.
+
+| Initial spatula concept | Final modular gripper |
+| :---: | :---: |
+| <img src="assets/engineering/early-spatula-design.png" alt="Early rotating spatula design" width="360"> | <img src="assets/engineering/modular-gripper-exploded.png" alt="Exploded view of the final three-part gripper" width="340"> |
+
+[Native SolidWorks and STEP](cad/solidworks-6.2/) · [STL revisions](cad/print-stl/) · [DXF fabrication files](cad/fabrication-dxf/) · [Mechanical drawings](cad/drawings/)
+
+## Electrical integration
+
+![Original annotated electronics and wiring from our final report](assets/engineering/annotated-wiring.png)
+
+| Component | Function |
 |---|---|
-| ![Robot CAD model](assets/engineering/robot-cad-assembly.png) | ![Assembled prototype](assets/engineering/robot-prototype.jpg) |
-
-## Electrical and control systems
-
-![Annotated wiring from our final report](assets/engineering/annotated-wiring.png)
-
-We used a Raspberry Pi 5 running ROS 2 for perception, navigation and mission logic. An Arduino Mega handled motor commands and sensor feedback. The two communicated over UART using type-length-value (TLV) messages.
-
-![System architecture](assets/architecture.png)
-
-| Hardware | Purpose |
-|---|---|
-| Raspberry Pi 5 / Arduino Mega 2560 | High-level autonomy / low-level control |
-| RPLIDAR C1 / Pi Camera Module 3 | Localization, obstacle detection and YOLO vision |
-| DC motors | Differential drive with PI velocity control |
-| NEMA 17 / MG996R | Lead-screw lift and gripper |
-| Limit switches | Homing, station contact and grasp feedback |
+| Raspberry Pi 5 | ROS 2, navigation and perception |
+| Arduino Mega 2560 | Motor commands and sensor feedback |
+| RPLIDAR C1 | 2D scans for localization and obstacle detection |
+| Pi Camera Module 3 | Vision / YOLO object detection |
+| NEMA 17 stepper + MG996R servo | Lift and gripper actuation |
 | 12 V, 3 Ah NiMH battery | Power |
 
-At each pickup station, the front contact switch established a physical reference. The lift switch gave us a repeatable height and the claw switch confirmed contact during closure. This was important because navigation alone could not guarantee consistent alignment with the ingredients.
+[Original wiring diagram](hardware/) · [Team board design](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/nuevo_board)
 
-### Software
+## Embedded software and autonomy
 
-The mission was broken into non-blocking tasks: wait for the green light, navigate, manipulate the ingredients, and identify the customer. Each subsystem could be tested separately before being called by the mission state machine.
+The Raspberry Pi handled high-level behaviors while the Arduino handled low-level actuator control. The ROS 2 bridge translated Python-side commands into type-length-value (TLV) serial messages over UART.
 
-![Original mission state machine from the capstone presentation](assets/engineering/mission-fsm.png)
+![Robot system architecture](assets/architecture.png)
 
-Related implementation in our team repository:
+Relevant source files from the original collaborative repository:
 
-| Subsystem | Code |
+| Subsystem | Implementation |
 |---|---|
-| Actuator control | [Stepper driver](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/firmware/arduino/src/drivers/StepperMotor.cpp) · [Servo driver](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/firmware/arduino/src/drivers/ServoController.cpp) |
-| Pi–Arduino communication | [ROS bridge](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/ros2_ws/src/bridge/bridge/bridge_node.py) · [Serial manager](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/nuevo_ui/backend/nuevo_bridge/serial_manager.py) |
-| Perception | [LiDAR processing](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/ros2_ws/src/robot/robot/lidar_scan.py) · [Vision node](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/ros2_ws/src/vision/vision/vision_node.py) |
+| Stepper and servo control | [StepperMotor.cpp](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/firmware/arduino/src/drivers/StepperMotor.cpp) · [ServoController.cpp](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/firmware/arduino/src/drivers/ServoController.cpp) |
+| Pi–Arduino communication | [bridge_node.py](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/ros2_ws/src/bridge/bridge/bridge_node.py) · [serial_manager.py](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/nuevo_ui/backend/nuevo_bridge/serial_manager.py) |
+| LiDAR and vision | [lidar_scan.py](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/ros2_ws/src/robot/robot/lidar_scan.py) · [vision_node.py](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/ros2_ws/src/vision/vision/vision_node.py) |
 
-[Wiring diagram](hardware/) · [Board design](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/nuevo_board) · [ROS 2 workspace](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/ros2_ws)
+We used LiDAR scans for localization and obstacle detection, pure pursuit for trajectory following, and vision for course signals. A hierarchical state machine called the navigation, manipulation, wait and identification tasks in sequence. Subsystems could be exercised independently before integrated testing.
 
-## Motor tuning and testing
+| Mission state machine | Pure pursuit trajectory |
+| :---: | :---: |
+| <img src="assets/engineering/mission-fsm.png" alt="State machine from our final presentation" width="470"> | <img src="assets/engineering/pure-pursuit-trajectory.jpg" alt="Original pure pursuit trajectory plot" width="330"> |
 
-![Open-loop motor response](validation/open-loop-motor-test/velocity-response.png)
+## Course testing
 
-We logged 790 samples across two open-loop motor tests with a PWM command of 150. The motors gave different velocity responses to the same input. The original CSVs did not specify the velocity units, so the plot uses the recorded values.
+| Approach | Ingredient station | Ramp traversal |
+| :---: | :---: | :---: |
+| <img src="assets/robot-platform.jpg" alt="Robot on the competition course" width="220"> | <img src="assets/ingredient-station.jpg" alt="Robot positioned at an ingredient station" width="220"> | <img src="assets/ramp-traversal.jpg" alt="Robot crossing course ramp" width="220"> |
 
-Friction was another issue: the team found that the drivetrain needed roughly 100/255 PWM to start moving and 90/255 to stay in motion. We added deadband compensation and retuned the PI controller. We also rounded the waypoint paths for smoother pure pursuit turns. To reduce tire slippage, we added rubber from bicycle inner tubes and moved the battery rearward to increase traction on the driven wheels.
+We iterated on pickup and retention, waypoint tracking, localization and perception before running the full mission. Wheel slippage was an issue on turns and ramps; adding rubber to the tires and relocating the battery toward the drive wheels were two of the team's mechanical changes. The demo contains edited excerpts from actual course recordings, not a continuous timed run.
 
-[Motor test data](validation/open-loop-motor-test/) · [Validation notes](docs/validation.md)
+## Project files
 
-## Mechanical design
-
-| End effector | Exploded view |
+| | |
 |---|---|
-| ![Gripper CAD](assets/engineering/end-effector-cad.png) | ![Modular gripper parts](assets/engineering/modular-gripper-exploded.png) |
-
-We initially tried a rotating spatula to pick up ingredients. It was sensitive to alignment and could not reliably confirm pickup, so we switched to a compliant claw design using elastic bands and limit-switch feedback. The gripper uses two geared arms driven by one servo, with a lead-screw lift for vertical motion. Separating the printed parts made it easier to iterate.
-
-| Gripper testing | Pure pursuit navigation |
-|---|---|
-| ![Physical gripper prototype](assets/engineering/compliant-gripper-prototype.jpg) | ![Team trajectory plot](assets/engineering/pure-pursuit-trajectory.jpg) |
-
-[SolidWorks and STEP](cad/solidworks-6.2/) · [Printable STL files](cad/print-stl/) · [DXF files](cad/fabrication-dxf/) · [Drawings](cad/drawings/)
-
-## Project documents
-
-- [Original final presentation](presentation/MAE-162E-Final-Presentation.pdf) ([PowerPoint](presentation/MAE-162E-Final-Presentation.pptx))
-- [Engineering case study](docs/engineering-case-study.md) — design requirements, control implementation and power budget
-- [CAD and fabrication files](cad/) — original part models and drawings
-- [Wiring diagram](hardware/) — our original electronics documentation
-- [Validation notes](docs/validation.md) — test evidence and remaining limitations
-
-The [demo](assets/robot-demo.mp4) contains edited excerpts of the robot during testing and competition, not a continuous timed run.
+| Original presentation | [PDF](presentation/MAE-162E-Final-Presentation.pdf) · [PowerPoint](presentation/MAE-162E-Final-Presentation.pptx) |
+| Mechanical | [CAD, fabrication and drawings](cad/) |
+| Electrical | [Wiring and electronics](hardware/) |
+| Testing | [Motor logs](validation/open-loop-motor-test/) · [Validation notes](docs/validation.md) |
+| Design documentation | [Engineering case study](docs/engineering-case-study.md) |
+| Team source | [Original Project-NUEVO implementation](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26) |
 
 ## Team
 
 Aren Adamian, Inderpreet Singh, Jacob Chun, Alexander Kano, Devin VonTickner and Nima Elyasi.
-
-This repository documents our team project and my individual contribution. The original collaborative implementation is maintained in [Project-NUEVO](https://github.com/jkep-chun/Project-NUEVO).
