@@ -5,7 +5,19 @@
 
 ![Actual prototype at the starting area, ingredient station and ramp](assets/project-overview.jpg)
 
-[Watch the demonstration (MP4)](assets/robot-demo.mp4) · [Two-page project brief (PDF)](docs/project-brief.pdf) · [Engineering case study](docs/engineering-case-study.md) · [Validation and evidence](docs/validation.md) · [Team source code](https://github.com/jkep-chun/Project-NUEVO)
+[Watch the demonstration (MP4)](assets/robot-demo.mp4) · [Capstone presentation](https://docs.google.com/presentation/d/1jdB4T4XE4xaxopDtcBzYr28kgXWBGsbE/edit?slide=id.p1#slide=id.p1) · [Engineering case study](docs/engineering-case-study.md) · [Validation and evidence](docs/validation.md) · [Team source code](https://github.com/jkep-chun/Project-NUEVO)
+
+## Original engineering artifacts
+
+| Artifact | Source |
+|---|---|
+| Capstone presentation | [Google Slides](https://docs.google.com/presentation/d/1jdB4T4XE4xaxopDtcBzYr28kgXWBGsbE/edit?slide=id.p1#slide=id.p1) (sharing permissions may apply) |
+| Mechanical & board CAD | [Original STEP board assembly, 65.7 MB](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/mechanical/NUEVO%20baord/NEUVO_Board_Assembly.step) · [CAD directory](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/mechanical) |
+| Electronics | [Team board design files](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/nuevo_board) |
+| Embedded firmware | [Arduino firmware](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/firmware) |
+| Autonomy & controls | [ROS 2 workspace](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/ros2_ws) |
+
+Original team artifacts remain credited to the collaborative Project NUEVO repository.
 
 ## The engineering challenge
 
