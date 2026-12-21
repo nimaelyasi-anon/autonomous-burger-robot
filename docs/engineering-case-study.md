@@ -79,6 +79,8 @@ The report's slightly different value (31.8 Wh, ratio 1.13) uses 0.33 h for 20 m
 
 ## 6. Validation and remaining limitations
 
+Original [open-loop motor logs and response plot](../validation/open-loop-motor-test/) are included. The two logs contain 397 and 393 samples, respectively, under a documented PWM 150 step command at 1 second. The source velocity units are unspecified. See the linked data for reproducible descriptive statistics, not a claimed controller performance improvement.
+
 The team reported repeated pickup/retention/drop tests, velocity and waypoint trials, scan-to-map checks, vision tests and integrated mission tests. Available demonstration clips provide direct visual evidence of physical robot operation, including course signals, docking, component handling, ramp crossing, and navigation near the customer zone.
 
 Important limitations are consistent lighting, initial-pose sensitivity and insufficient repeat-run data to quantify mission robustness. See [validation matrix](validation.md) for the evidence boundary and recommended testing.

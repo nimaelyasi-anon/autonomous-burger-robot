@@ -9,11 +9,15 @@ This document separates **visual observations**, **team-reported tests**, **desi
 | Retain components during transport | IMG_5546 shows visible carried component during station sequence; report describes grip-retention and drop tests. | Visual and team-reported testing; drop height and repetitions unavailable. |
 | Ramp/course traversal | IMG_5524 from 105 to 122 s: robot crosses ramp; 145 to 168 s: maneuvers through cone field. | Visual demonstration; no measured collision count or path-error statistics. |
 | Customer-zone approach | IMG_5524 193–203 and 215–225 s: robot travels near marked customer station. Report describes customer identification and deposition mission testing. | Approach visible; successful final release and correct matching not established from the edited excerpt. |
-| Motion-control friction / deadband | Report Section 4.1 documents PWM values near 100 (starting) and 90 (moving), and PI retune. | Approximate team-reported measurements; raw traces not available. |
+| Motion-control friction / deadband | Report Section 4.1 documents PWM values near 100 (starting) and 90 (moving), and PI retune. | Approximate team-reported measurements; raw deadband/PI comparison traces not available; [separate open-loop motor traces](../validation/open-loop-motor-test/) were recovered. |
 | Localization and obstacle avoidance | Report describes LiDAR/map comparison and waypoint tests; visual navigation footage. | Qualitative; pose tolerance and ~350 mm repulsion are design parameters, not demonstrated performance metrics. |
 | Switch-based homing / stop | Report Sections 6–7 describe physical contact/homing and claw switch used to stop closure. | Team-reported behavior; no time-series switch state or overtravel test log. |
 | Energy budget | Report Section 3.1 provides component estimate of 96.5 W and 12 V/3 Ah battery. | Analytical estimate only; no current log or measured battery runtime. |
 | Full mission completion | Report describes integrated mission tests and sequence. | No repeat-run denominator, mission timing, intervention log or validated competition ranking available. |
+
+## Recovered test data
+
+The original [open-loop motor test CSVs and plot](../validation/open-loop-motor-test/) document 790 samples across two runs at PWM 150, with a 1 s command step. Velocity units were not documented. The traces establish recorded motor response, not a controlled before/after PI tuning comparison.
 
 ## What would establish repeatability?
 

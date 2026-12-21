@@ -1,79 +1,85 @@
 # Project NUEVO — Autonomous Manipulation Robot
 
-**UCLA Mechanical & Aerospace Engineering · MAE 162E capstone · Winter–Spring 2026**  
-**Nima Elyasi | Hardware Systems Integration & Validation | Six-person team**
+**UCLA Mechanical & Aerospace Engineering · MAE 162E · Winter–Spring 2026**  
+**Nima Elyasi | Hardware Systems Integration & Validation | Six-person capstone team**
 
-![Actual prototype at the starting area, ingredient station and ramp](assets/project-overview.jpg)
+![Actual robot during signal response, ingredient pickup and course traversal](assets/project-overview.jpg)
 
-[Watch the demonstration (MP4)](assets/robot-demo.mp4) · [Capstone presentation](https://docs.google.com/presentation/d/1jdB4T4XE4xaxopDtcBzYr28kgXWBGsbE/edit?slide=id.p1#slide=id.p1) · [Engineering case study](docs/engineering-case-study.md) · [Validation and evidence](docs/validation.md) · [Team source code](https://github.com/jkep-chun/Project-NUEVO)
+[**Watch the demo**](assets/robot-demo.mp4) · [**Original capstone presentation**](https://docs.google.com/presentation/d/1jdB4T4XE4xaxopDtcBzYr28kgXWBGsbE/edit) · [**CAD & fabrication files**](cad/) · [**Wiring & electronics**](hardware/) · [**Motor test data**](validation/open-loop-motor-test/) · [**Team source**](https://github.com/jkep-chun/Project-NUEVO)
 
-## Original engineering artifacts
+## Project
 
-| Artifact | Source |
+A mobile robot designed to recognize course signals, navigate a constrained obstacle course, collect and stack mock burger ingredients using a custom compliant gripper, identify the target customer and execute the delivery sequence. The prototype integrated mechanical design, embedded controls, perception and autonomous mission sequencing in a physical robot.
+
+| CAD | Built prototype |
 |---|---|
-| Capstone presentation | [Google Slides](https://docs.google.com/presentation/d/1jdB4T4XE4xaxopDtcBzYr28kgXWBGsbE/edit?slide=id.p1#slide=id.p1) (sharing permissions may apply) |
-| Mechanical & board CAD | [Original STEP board assembly, 65.7 MB](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/mechanical/NUEVO%20baord/NEUVO_Board_Assembly.step) · [CAD directory](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/mechanical) |
-| Electronics | [Team board design files](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/nuevo_board) |
-| Embedded firmware | [Arduino firmware](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/firmware) |
-| Autonomy & controls | [ROS 2 workspace](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/ros2_ws) |
+| ![Original full robot CAD render](assets/engineering/robot-cad-assembly.png) | ![Actual assembled robot](assets/engineering/robot-prototype.jpg) |
 
-Original team artifacts remain credited to the collaborative Project NUEVO repository.
+## My contributions
 
-## The engineering challenge
+My focus was **hardware systems integration and validation** across the mechanical, electrical and software interfaces.
 
-Design and integrate a mobile robot that recognizes course signals, collects and stacks mock burger ingredients, traverses a constrained obstacle course, identifies a target customer and delivers the assembled stack. The challenge combines mechanical design, embedded control, sensor integration, perception and autonomous task sequencing.
+- **Embedded communication:** Raspberry Pi–Arduino UART communication and serial command integration.
+- **Sensors and actuators:** stepper and servo integration, limit-switch operation and debouncing, homing and contact feedback.
+- **System bring-up:** wiring, subsystem integration, hardware debugging, troubleshooting and integrated robot testing.
 
-Our prototype used a Raspberry Pi 5 and ROS 2 for mission-level decisions and an Arduino Mega 2560 for low-level hardware control. A lead-screw lift and compliant servo-actuated gripper handled ingredients while a differential-drive platform negotiated the course.
+The system design, CAD, control algorithms and software were collaborative team achievements. The source artifacts below are credited accordingly.
 
-## My focus
+## Mechanical design & fabrication
 
-My contribution centered on hardware systems integration and verification in the six-person team. I worked at the interface between the mechanical, electrical and software subsystems:
+| End effector CAD | Modular exploded assembly |
+|---|---|
+| ![Gear-linked compliant gripper](assets/engineering/end-effector-cad.png) | ![Modular three-body gripper design](assets/engineering/modular-gripper-exploded.png) |
 
-- **Embedded interfaces:** Raspberry Pi–Arduino communication over UART and serial command integration.
-- **Actuation and feedback:** stepper and servo integration, limit-switch operation and debouncing, and homing sequences.
-- **System bring-up and validation:** electrical wiring, hardware debugging, subsystem integration and troubleshooting during integrated testing.
+The initial rotating spatula concept was sensitive to height and alignment. The team redesigned the end effector as a geared compliant claw mechanism with elastic-band contact, a larger servo, and limit-switch feedback. Modular printed bodies supported rapid iteration without reprinting the entire assembly.
 
-The full robot design, controls and autonomy implementation were collaborative team work.
+- [Native SolidWorks CAD and STEP parts](cad/solidworks-6.2/)
+- [Printable STL files and revisions](cad/print-stl/)
+- [DXF fabrication files](cad/fabrication-dxf/)
+- [Original mechanical drawings](cad/drawings/)
+- [Full June 2 SolidWorks assembly archive](https://drive.google.com/file/d/13o-OQHrEFGMmbAq6Yq77uxzIGPmVnCvc/view) (105 MB; Drive access required)
 
-## How the system works
+## Electrical integration & embedded control
 
-![Logical system architecture: sensors and ROS 2 on Raspberry Pi, UART bridge, Arduino and actuators](assets/architecture.png)
+![Annotated original prototype wiring](assets/engineering/annotated-wiring.png)
+
+The Raspberry Pi 5 and ROS 2 handled high-level mission sequencing and sensor processing. An Arduino Mega 2560 handled low-level actuator control and hardware feedback, communicating via UART/TLV. The lift and gripper used stepper and servo actuation with physical contact and homing/end-of-travel switches.
+
+![Functional system architecture](assets/architecture.png)
 
 | Subsystem | Implementation |
 |---|---|
-| High-level compute | Raspberry Pi 5, ROS 2, task-based finite state machine |
-| Perception & localization | Camera Module 3, RPLIDAR C1, filtered scans, AMCL |
-| Embedded control | Arduino Mega 2560; UART with type-length-value (TLV) messages |
-| Mobility | Differential drive, PWM deadband compensation, velocity control, pure pursuit and rounded waypoint paths |
-| Manipulation | NEMA 17 lead-screw vertical stage; MG996R servo; compliant two-arm gripper |
-| Hardware feedback | Contact and homing/end-of-travel switches; drivetrain feedback |
-| Power | 12 V, 3 Ah NiMH battery; nominal 36 Wh capacity |
+| Compute | Raspberry Pi 5, ROS 2, task-based FSM |
+| Embedded | Arduino Mega 2560, UART/TLV serial bridge |
+| Perception | Camera Module 3, RPLIDAR C1, filtered scans and AMCL |
+| Drivetrain | Differential drive, PWM deadband compensation, PI velocity control and pure pursuit |
+| Manipulator | NEMA 17 lead-screw lift, MG996R servo, compliant two-arm gripper |
+| Power | 12 V, 3 Ah NiMH battery; nominal 36 Wh |
 
-The figure is a functional reconstruction, not a wiring schematic; power conversion and actuator drivers are omitted for readability.
+[Wiring and electronics documentation](hardware/) · [Original Arduino firmware](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/firmware) · [Original team board files](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/nuevo_board) · [ROS 2 workspace](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26/ros2_ws)
 
-## Engineering decisions and iteration
+## Testing and engineering iteration
 
-- **Mechanical tolerance:** The initial spatula concept was sensitive to pickup height and alignment. The team replaced it with elastic-band claws that conformed to different disk sizes, improving retention and reducing pickup sensitivity in qualitative tests.
-- **Actuation reliability:** A larger servo supplied additional closing torque; contact-switch feedback stopped further closure, reducing unnecessary loading.
-- **Motion control:** The team measured a pronounced drivetrain deadband (roughly 100/255 PWM from rest and 90/255 once moving). Firmware compensation and retuned PI control addressed low-speed response and turn overshoot.
-- **Localization:** When waypoint navigation proved inconsistent, filtered LiDAR scans and AMCL with a course map corrected position and heading estimates.
-- **Integration:** Station waypoints trigger manipulation; contact feedback establishes a repeatable physical reference for the lift and grasp sequence.
+![Measured open-loop velocity response for both motors at PWM 150](validation/open-loop-motor-test/velocity-response.png)
 
-## Demonstration and validation
+**Open-loop velocity test:** 790 recorded samples across two motor traces, at PWM 150 with a command step at 1.0 s. The traces show different responses under the documented command. The source velocity units were not recorded, so the graph uses the raw logged field. The team also documented drivetrain deadband compensation, PI retuning, and rounded waypoint paths.
 
-The edited video shows signal response, station docking, component handling, ramp traversal, obstacle-course maneuvering and approach to the customer area. It combines excerpts from multiple runs, with accelerated sections marked. It is visual evidence of subsystem and course behavior, not a continuous timed benchmark.
+| Pickup iteration | Navigation iteration |
+|---|---|
+| ![Compliant gripper prototype](assets/engineering/compliant-gripper-prototype.jpg) | ![Original team pure pursuit trajectory plot](assets/engineering/pure-pursuit-trajectory.jpg) |
 
-The final report documents subsystem tests, integrated mission testing, and design iterations. Some requirements were design targets rather than logged measurements (20-minute course limit, approximately 50 mm waypoint tolerance, 2° heading tolerance and no more than one non-emergency intervention). No repeat-run success rate, measured runtime or competition ranking is asserted here.
+[Raw motor CSVs and analysis](validation/open-loop-motor-test/) · [Validation evidence and limitations](docs/validation.md) · [Engineering case study](docs/engineering-case-study.md)
 
-See [validation](docs/validation.md) for the evidence matrix and limitations.
+The demo is an edited compilation of actual recordings showing signal response, pickup, ramp traversal, course navigation and customer-zone approach. Timing and success rates are not inferred from accelerated excerpts.
 
-## Project provenance
+## Original project materials
 
-This is a personal portfolio documentation repository, not a replacement for the original team code. Project NUEVO was a collaborative UCLA capstone by Aren Adamian, Inderpreet Singh, Jacob Chun, Alexander Kano, Devin VonTickner and Nima Elyasi. The team built on the course-provided Project NUEVO platform.
+- [MAE 162E capstone presentation — 25 slides](https://docs.google.com/presentation/d/1jdB4T4XE4xaxopDtcBzYr28kgXWBGsbE/edit) (Drive access required)
+- [Complete team source repository](https://github.com/jkep-chun/Project-NUEVO)
+- [Mechanical CAD and drawing index](cad/)
+- [Wiring diagram and electronics](hardware/)
+- [Engineering case study](docs/engineering-case-study.md)
+- [Validation and test evidence](docs/validation.md)
+- [Demo edit log](docs/demo-edit-log.md)
 
-- [Original team implementation](https://github.com/jkep-chun/Project-NUEVO) — firmware, ROS 2 workspace, mechanical and board files.
-- [Technical case study](docs/engineering-case-study.md) — requirements, architecture, tradeoffs and iteration.
-- [Validation and evidence](docs/validation.md) — observed behavior, reported tests and open metrics.
-- [Demo edit log](docs/demo-edit-log.md) — excerpt timestamps and playback speeds.
-
-Original team source code and the full team final report are intentionally not duplicated here.
+**Team:** Aren Adamian, Inderpreet Singh, Jacob Chun, Alexander Kano, Devin VonTickner and Nima Elyasi. Built on the course-provided Project NUEVO platform. This personal portfolio preserves the original team's attribution; the complete team source code is linked rather than copied.
