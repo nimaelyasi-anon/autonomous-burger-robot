@@ -18,9 +18,9 @@ My main responsibility was motor integration and tuning. I worked across the mec
 
 - Integrated and tuned the stepper-driven lift and servo-driven gripper; worked on drivetrain motor tuning.
 - Integrated limit switches for homing, docking and grasp feedback.
-- Wrote software for serial communication between the Raspberry Pi and Arduino.
+- Wrote software for limit switch, stepper-motor homing, and serial communication between the Raspberry Pi and Arduino.
 - Developed and tested parts of the LiDAR and YOLO perception software.
-- Wired and debugged hardware, performed subsystem testing and helped bring the robot together.
+- Wired and debugged hardware, including subsystem testing and helping bring the robot together.
 
 The mechanical design, autonomy stack and final robot were collaborative team efforts.
 
