@@ -1,0 +1,23 @@
+digraph system {
+  graph [bgcolor="#F8FAFC", pad="0.34", nodesep="0.5", ranksep="0.67", splines=ortho, fontname="DejaVu Sans", fontsize=20, label="PROJECT NUEVO  |  SYSTEM ARCHITECTURE\nTeam implementation · portfolio reconstruction", labelloc=t, labeljust=l, fontcolor="#142A42", outputorder=edgesfirst];
+  node [shape=box, style="rounded,filled", color="#C2CDDA", fillcolor=white, fontname="DejaVu Sans", fontsize=12, fontcolor="#142A42", margin="0.18,0.12", penwidth=1.4];
+  edge [color="#60758B", penwidth=1.55, arrowsize=.75, fontname="DejaVu Sans", fontsize=10, fontcolor="#4B627A"];
+  camera [label="Camera module 3\nTraffic light · stop sign · customer", fillcolor="#E6F1FF"];
+  lidar [label="RPLIDAR C1\n2D scans · 10 Hz", fillcolor="#E6F1FF"];
+  pi [label="RASPBERRY PI 5  /  ROS 2\n\nPerception  •  Localization (AMCL)\nPath following  •  Mission FSM\nSerial bridge (TLV)", fillcolor="#DDEDFE", color="#3978BA", penwidth=2];
+  uart [label="UART SERIAL LINK\nCommands + feedback · TLV framing", fillcolor="#E1F5F2", color="#21928B", penwidth=1.8];
+  arduino [label="ARDUINO MEGA 2560\n\nLow-level motor control\nActuator commands · switch reads", fillcolor="#E1F5F2", color="#21928B", penwidth=2];
+  drive [label="Differential drive\nDC motors + velocity control", fillcolor="#FFF1DC"];
+  lift [label="Vertical lift\nNEMA 17 · lead screw", fillcolor="#FFF1DC"];
+  grip [label="Compliant gripper\nMG996R · elastic bands", fillcolor="#FFF1DC"];
+  switches [label="Limit switches\nContact · homing · travel limits", fillcolor="#FFF1DC"];
+  fox [label="Foxglove\nDiagnostics · teleoperation", fillcolor="#F1E8FB"];
+  power [label="12 V NiMH battery\nNominal 3 Ah / 36 Wh\nRegulators and drivers omitted", fillcolor="#F6E8DA", color="#BA854D"];
+  {rank=same; camera; lidar; fox;}
+  {rank=same; pi; power;}
+  {rank=same; drive; lift; grip; switches;}
+  camera -> pi; lidar -> pi; fox -> pi [dir=both,style=dashed];
+  pi -> uart [dir=both,color="#21928B",penwidth=2.2]; uart -> arduino [dir=both,color="#21928B",penwidth=2.2];
+  arduino -> drive [dir=both]; arduino -> lift; arduino -> grip; switches -> arduino;
+  power -> pi [style=dashed,color="#BA854D",constraint=false]; power -> arduino [style=dashed,color="#BA854D",constraint=false]; power -> drive [style=dashed,color="#BA854D",constraint=false];
+}

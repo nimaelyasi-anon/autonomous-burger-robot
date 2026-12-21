@@ -1,0 +1,1 @@
+run_id,date,test_type,firmware_revision,starting_pose,lighting,component_or_stack_type,attempts,successful_pickups,contact_events,collisions,non_emergency_interventions,emergency_stops,elapsed_s,target_customer_correct,mission_completed,battery_min_v,energy_wh,source_video_or_log,notes
