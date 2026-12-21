@@ -1,7 +1,7 @@
-# Project NUEVO — Autonomous Mobile Manipulation Robot
+# Project NUEVO — Autonomous Manipulation Robot
 
 **UCLA Mechanical & Aerospace Engineering · MAE 162E capstone · Winter–Spring 2026**  
-**Nima Elyasi | Hardware systems integration & validation | Six-person team**
+**Nima Elyasi | Hardware Systems Integration & Validation | Six-person team**
 
 ![Actual prototype at the starting area, ingredient station and ramp](assets/project-overview.jpg)
 
