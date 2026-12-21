@@ -15,7 +15,7 @@ Selected original Group 7 CAD artifacts, preserved in their source formats. Thes
 
 ## Complete assembly
 
-[Original June 2 (6.2) SolidWorks archive — 105 MB](https://drive.google.com/file/d/13o-OQHrEFGMmbAq6Yq77uxzIGPmVnCvc/view?usp=drivesdk) (Google Drive access required). The archive contains the large `TopAssem.SLDASM` and `NEUVO_Board_Assembly.SLDASM` along with their component models. Those two assembly files are not duplicated here. The selected local part models and end-effector assembly may have missing external references; use the complete archive for opening the full robot in SolidWorks. Files have not been independently rebuilt or checked for CAD reference resolution.
+The complete June 2 SolidWorks archive (105 MB), including `TopAssem.SLDASM` and `NEUVO_Board_Assembly.SLDASM`, is not mirrored here. The selected local part models and end-effector assembly may have missing external references; they have not been independently rebuilt or checked for CAD reference resolution.
 
 [Original team board STEP](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/mechanical/NUEVO%20baord/NEUVO_Board_Assembly.step) (65.7 MB) is available directly from the team repository.
 

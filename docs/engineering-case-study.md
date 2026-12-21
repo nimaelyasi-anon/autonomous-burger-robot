@@ -87,6 +87,6 @@ Important limitations are consistent lighting, initial-pose sensitivity and insu
 
 ## 7. Individual contribution and attribution
 
-Nima's project focus was hardware integration, actuator/sensor interfaces and integrated verification. Core mechanical, control, perception and software achievements are described here at team level, not attributed to a single person. The final report identifies a six-member team and shared integration responsibilities but does not itemize individual technical ownership.
+My work focused on motor tuning, stepper and servo integration, limit-switch integration, electrical wiring and subsystem software testing. I wrote software for the Raspberry Pi–Arduino communication and contributed to the LiDAR and YOLO perception software. The broader mechanical design, control algorithms, perception and software implementation were collaborative. See [My work and related team code](../README.md#my-work).
 
 **Team:** Aren Adamian, Inderpreet Singh, Jacob Chun, Alexander Kano, Devin VonTickner, Nima Elyasi. The course-provided Project NUEVO platform is credited in the original repository, which is linked rather than copied. 
