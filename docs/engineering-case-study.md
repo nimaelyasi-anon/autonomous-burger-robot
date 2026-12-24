@@ -3,6 +3,8 @@
 **Autonomous mobile manipulation | UCLA MAE 162E, Winter–Spring 2026**  
 Team of six · Personal portfolio documentation by Nima Elyasi
 
+[Original capstone technical report (Sections 1–7)](MAE-162E-Technical-Report.pdf)
+
 ## 1. Requirements and design constraints
 
 The mission required a mobile robot capable of waiting for a green course signal, collecting mock burger components sequentially, maintaining a stack during travel, negotiating obstacles and ramp geometry, recognizing a target customer, and depositing the stack. The team had a two-quarter design/build schedule, a course-provided platform and kit, a $300 additional purchasing budget and a 20-minute maximum course window.
@@ -87,6 +89,6 @@ Important limitations are consistent lighting, initial-pose sensitivity and insu
 
 ## 7. Individual contribution and attribution
 
-My work focused on motor tuning, stepper and servo integration, limit-switch integration, electrical wiring and subsystem software testing. I wrote software for the Raspberry Pi–Arduino communication and contributed to the LiDAR and YOLO perception software. The broader mechanical design, control algorithms, perception and software implementation were collaborative. See [My work and related team code](../README.md#my-work).
+My work focused on motor tuning, stepper and servo integration, limit-switch integration, electrical wiring and subsystem software testing. I wrote software for the Raspberry Pi–Arduino communication and contributed to the LiDAR and YOLO perception software. The broader mechanical design, control algorithms, perception and software implementation were collaborative. See [My work and related team code](../README.md#my-contribution).
 
 **Team:** Aren Adamian, Inderpreet Singh, Jacob Chun, Alexander Kano, Devin VonTickner, Nima Elyasi. The course-provided Project NUEVO platform is credited in the original repository, which is linked rather than copied. 

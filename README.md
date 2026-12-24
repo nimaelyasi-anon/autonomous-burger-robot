@@ -6,7 +6,7 @@ Our six-person team built an autonomous mobile robot to collect and stack burger
 
 **My role:** Motor tuning, electromechanical integration and embedded software — Nima Elyasi
 
-[**Watch the robot in action**](assets/robot-demo.mp4) · [Final presentation](presentation/MAE-162E-Final-Presentation.pdf) · [CAD files](cad/) · [Source code](https://github.com/jkep-chun/Project-NUEVO)
+[**Watch the robot in action**](assets/robot-demo.mp4) · [Final presentation](presentation/MAE-162E-Final-Presentation.pdf) · [Technical report](docs/MAE-162E-Technical-Report.pdf) · [CAD files](cad/) · [Source code](https://github.com/jkep-chun/Project-NUEVO)
 
 | Built robot | SolidWorks assembly |
 | :---: | :---: |
@@ -33,7 +33,7 @@ One of the challenges with the drivetrain was that a low PWM command would not m
 | Proportional gain (Kp) | 0.38 | 0.15 |
 | Integral gain (Ki) | 0.86 | 0.06 |
 
-The approximate gains are from our final report. The plot below is a separate open-loop bench test, not a before/after controller comparison.
+The approximate gains are from [Section 4.1 of our final report](docs/MAE-162E-Technical-Report.pdf#page=13). The plot below is a separate open-loop bench test, not a before/after controller comparison.
 
 ![Recorded response of two drive motors to a PWM step of 150](validation/open-loop-motor-test/velocity-response.png)
 
@@ -108,6 +108,7 @@ We iterated on pickup and retention, waypoint tracking, localization and percept
 | Mechanical | [CAD, fabrication and drawings](cad/) |
 | Electrical | [Wiring and electronics](hardware/) |
 | Testing | [Motor logs](validation/open-loop-motor-test/) · [Validation notes](docs/validation.md) |
+| Original report | [Technical report (Sections 1–7)](docs/MAE-162E-Technical-Report.pdf) — 22 pages, internal course assessment omitted |
 | Design documentation | [Engineering case study](docs/engineering-case-study.md) |
 | Team source | [Original Project-NUEVO implementation](https://github.com/jkep-chun/Project-NUEVO/tree/mae162de_sp26) |
 

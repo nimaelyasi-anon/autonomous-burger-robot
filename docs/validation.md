@@ -37,8 +37,8 @@ A practical run log template is included as [run-log-template.csv](run-log-templ
 
 ## Sources
 
-- Group 7, *MAE 162E Capstone Final Report*, 2026: requirements (Sections 1–2), power and control (Sections 3–4), software and integration (Sections 5–6), tests and limitations (Section 7), contributions (Section 8).
+- Group 7, [*MAE 162E Capstone Final Report*, technical sections](MAE-162E-Technical-Report.pdf), 2026: requirements (Sections 1–2), power and control (Sections 3–4), software and integration (Sections 5–6), tests and limitations (Section 7).
 - User-provided demonstration recordings (IMG_5524, IMG_5527, IMG_5528, IMG_5546); see [edit log](demo-edit-log.md).
 - Original team code: [Project-NUEVO](https://github.com/jkep-chun/Project-NUEVO).
 
-The original recordings and full report remain separate source materials.
+The original recordings remain separate source materials. The technical sections of the report are included; internal course assessment is omitted from the public copy.

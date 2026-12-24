@@ -1,6 +1,6 @@
 # Mechanical design and fabrication files
 
-Selected original Group 7 CAD artifacts, preserved in their source formats. These are collaborative UCLA MAE 162E project files, not a claim of sole design authorship.
+Original Group 7 CAD artifacts, preserved in their source formats. These are collaborative UCLA MAE 162E project files, not a claim of sole design authorship.
 
 ![Robot CAD assembly](../assets/engineering/robot-cad-assembly.png)
 
@@ -8,14 +8,14 @@ Selected original Group 7 CAD artifacts, preserved in their source formats. Thes
 
 | Directory | Contents |
 |---|---|
-| [solidworks-6.2](solidworks-6.2/) | Selected native SolidWorks assembly and part files from the June 2 project archive; plus separately stored cylinder part and LiDAR STEP assembly |
+| [solidworks-6.2](solidworks-6.2/) | All 23 SolidWorks part files from the June 2 archive, the native end-effector assembly, and the separately stored cylinder part and LiDAR STEP assembly |
 | [print-stl](print-stl/) | Exported part meshes from April and May revisions, including switch mounts and gripper components |
 | [fabrication-dxf](fabrication-dxf/) | Plate geometry for fabrication; original revisions retained |
 | [drawings](drawings/) | Final-report engineering drawing images for end effector, motor holder, LiDAR mount and battery holder |
 
 ## Complete assembly
 
-The complete June 2 SolidWorks archive (105 MB), including `TopAssem.SLDASM` and `NEUVO_Board_Assembly.SLDASM`, is not mirrored here. The selected local part models and end-effector assembly may have missing external references; they have not been independently rebuilt or checked for CAD reference resolution.
+The individual component models from the original June 2 SolidWorks archive are included, together with `EndEffectorAssem.SLDASM`. Two large assembly files (`TopAssem.SLDASM` and `NEUVO_Board_Assembly.SLDASM`) remain outside the repository. The full 105 MB source archive is not mirrored here. The files have not been independently rebuilt or checked for external reference resolution. `LDO_NEMA_17_Holder_OutOfDate.SLDPRT` is an archived revision, not a final manufacturing file.
 
 [Original team board STEP](https://github.com/jkep-chun/Project-NUEVO/blob/mae162de_sp26/mechanical/NUEVO%20baord/NEUVO_Board_Assembly.step) (65.7 MB) is available directly from the team repository.
 
